@@ -1,0 +1,101 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MusicPath | Dashboard</title>
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}?v=8">
+</head>
+<body>
+    <header>
+        <h1>MusicPath</h1>
+        <nav>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'my_songs' %}">My Songs</a>
+            <a href="{% url 'exercises' %}">Exercises</a>
+            <a href="{% url 'practice_sessions' %}">Practice</a>
+
+            {% if user.is_authenticated %}
+                <form method="POST" action="{% url 'logout' %}" class="nav-logout-form">
+                    {% csrf_token %}
+                    <button type="submit" class="nav-logout">Logout</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Sign In</a>
+                <a href="{% url 'signup' %}">Create Account</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main>
+        <h2>Welcome to MusicPath</h2>
+        <p>Your personal space to track your musical journey.</p>
+
+        <div class="stats-grid">
+            <section class="stat-card">
+                <span>Total Songs</span>
+                <h3>{{ total_songs }}</h3>
+            </section>
+
+            <section class="stat-card">
+                <span>Currently Learning</span>
+                <h3>{{ learning_songs }}</h3>
+            </section>
+
+            <section class="stat-card">
+                <span>Mastered</span>
+                <h3>{{ mastered_songs }}</h3>
+            </section>
+
+            <section class="stat-card">
+                <span>Total Practice Time</span>
+                <h3>
+                    {% if total_practice_hours > 0 %}
+                        {{ total_practice_hours }}h{% if remaining_practice_minutes > 0 %} {{ remaining_practice_minutes }}min{% endif %}
+                    {% else %}
+                        {{ total_practice_minutes }} min
+                    {% endif %}
+                </h3>
+            </section>
+
+            <section class="stat-card">
+                <span>This Week</span>
+                <h3>
+                    {% if weekly_practice_hours > 0 %}
+                        {{ weekly_practice_hours }}h{% if weekly_remaining_minutes > 0 %} {{ weekly_remaining_minutes }}min{% endif %}
+                    {% else %}
+                        {{ weekly_practice_minutes }} min
+                    {% endif %}
+                </h3>
+            </section>
+
+            <section class="stat-card">
+                <span>Practice Streak 🔥</span>
+                <h3>{{ practice_streak }} days</h3>
+            </section>
+        </div>
+
+        <section class="recent-section">
+            <h3>Recently Added</h3>
+
+            {% if recent_songs %}
+                <ul class="song-list">
+                    {% for song in recent_songs %}
+                        <li>
+                            <div>
+                                <strong>{{ song.title }}</strong>
+                                <span>{{ song.artist }}</span>
+                            </div>
+                            <span class="song-status">{{ song.get_status_display }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>You haven't added any songs yet.</p>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>

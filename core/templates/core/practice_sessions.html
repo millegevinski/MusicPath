@@ -1,0 +1,78 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MusicPath | Practice Sessions</title>
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}?v=5">
+</head>
+<body>
+    <header>
+        <h1>MusicPath</h1>
+        <nav>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'my_songs' %}">My Songs</a>
+            <a href="{% url 'exercises' %}">Exercises</a>
+            <a href="{% url 'practice_sessions' %}">Practice</a>
+            <form method="POST" action="{% url 'logout' %}" class="nav-logout-form">
+                {% csrf_token %}
+                <button type="submit" class="nav-logout">Logout</button>
+            </form>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div>
+                <span class="detail-label">YOUR MUSICAL PROGRESS</span>
+                <h2>Practice Sessions</h2>
+                <p>Keep track of your dedication and progress.</p>
+            </div>
+
+            <a href="{% url 'add_practice_session' %}" class="primary-button">
+                + Log Practice
+            </a>
+        </section>
+
+        <section class="song-list">
+            {% for session in sessions %}
+                <a href="{% url 'practice_session_detail' session.id %}" class="song-card">
+                    <div>
+                        <h3>{{ session.get_instrument_display }}</h3>
+                        <p>
+                            {{ session.date|date:"M d, Y" }}
+                            ·
+                            {% if session.song %}
+                                {{ session.song.title }}
+                            {% elif session.exercise %}
+                                {{ session.exercise.title }}
+                            {% else %}
+                                General Practice
+                            {% endif %}
+                        </p>
+
+                        {% if session.notes %}
+                            <p>{{ session.notes|truncatechars:90 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <div>
+                        <span>{{ session.duration_minutes }} min</span>
+                        <span>View details →</span>
+                    </div>
+                </a>
+            {% empty %}
+                <div class="empty-state">
+                    <h3>No practice sessions yet</h3>
+                    <p>Your practice journey starts with one session.</p>
+                    <a href="{% url 'add_practice_session' %}" class="primary-button">
+                        Log Your First Practice
+                    </a>
+                </div>
+            {% endfor %}
+        </section>
+    </main>
+</body>
+</html>

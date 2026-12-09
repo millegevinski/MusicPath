@@ -1,0 +1,58 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MusicPath | Delete Practice</title>
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}?v=5">
+</head>
+<body>
+    <header>
+        <h1>MusicPath</h1>
+        <nav>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'my_songs' %}">My Songs</a>
+            <a href="{% url 'exercises' %}">Exercises</a>
+            <a href="{% url 'practice_sessions' %}">Practice</a>
+            <form method="POST" action="{% url 'logout' %}" class="nav-logout-form">
+                {% csrf_token %}
+                <button type="submit" class="nav-logout">Logout</button>
+            </form>
+        </nav>
+    </header>
+
+    <main>
+        <section class="delete-confirmation">
+            <span class="detail-label">PRACTICE JOURNAL</span>
+            <h2>Delete Practice Session?</h2>
+
+            <p>
+                Are you sure you want to delete this practice session?
+            </p>
+
+            <p>
+                <strong>
+                    {{ session.get_instrument_display }} ·
+                    {{ session.date|date:"M d, Y" }} ·
+                    {{ session.duration_minutes }} minutes
+                </strong>
+            </p>
+
+            <p>This action cannot be undone.</p>
+
+            <form method="POST">
+                {% csrf_token %}
+                <button type="submit" class="delete-button">
+                    Yes, Delete Session
+                </button>
+
+                <a href="{% url 'practice_session_detail' session.id %}" class="secondary-button">
+                    Cancel
+                </a>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

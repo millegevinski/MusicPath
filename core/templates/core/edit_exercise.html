@@ -1,0 +1,118 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MusicPath | Edit Exercise</title>
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}?v=3">
+</head>
+
+<body>
+    <header>
+        <h1>MusicPath</h1>
+
+        <nav>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'my_songs' %}">My Songs</a>
+            <a href="{% url 'exercises' %}">Exercises</a>
+            <a href="{% url 'practice_sessions' %}">Practice</a>
+
+            <form method="POST" action="{% url 'logout' %}" class="nav-logout-form">
+                {% csrf_token %}
+                <button type="submit" class="nav-logout">Logout</button>
+            </form>
+        </nav>
+    </header>
+
+    <main>
+        <section class="form-container">
+            <span class="detail-label">PRACTICE LIBRARY</span>
+
+            <h2>Edit Exercise</h2>
+            <p>Update the details of your practice exercise.</p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="title">Exercise Name</label>
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        value="{{ exercise.title }}"
+                        maxlength="150"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="instrument">Instrument</label>
+                    <select id="instrument" name="instrument" required>
+                        <option value="guitar" {% if exercise.instrument == "guitar" %}selected{% endif %}>Guitar</option>
+                        <option value="bass" {% if exercise.instrument == "bass" %}selected{% endif %}>Bass</option>
+                        <option value="drums" {% if exercise.instrument == "drums" %}selected{% endif %}>Drums</option>
+                        <option value="piano" {% if exercise.instrument == "piano" %}selected{% endif %}>Piano / Keyboard</option>
+                        <option value="vocals" {% if exercise.instrument == "vocals" %}selected{% endif %}>Vocals</option>
+                        <option value="other" {% if exercise.instrument == "other" %}selected{% endif %}>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" name="category" required>
+                        <option value="technique" {% if exercise.category == "technique" %}selected{% endif %}>Technique</option>
+                        <option value="scales" {% if exercise.category == "scales" %}selected{% endif %}>Scales</option>
+                        <option value="rhythm" {% if exercise.category == "rhythm" %}selected{% endif %}>Rhythm</option>
+                        <option value="theory" {% if exercise.category == "theory" %}selected{% endif %}>Music Theory</option>
+                        <option value="ear_training" {% if exercise.category == "ear_training" %}selected{% endif %}>Ear Training</option>
+                        <option value="improvisation" {% if exercise.category == "improvisation" %}selected{% endif %}>Improvisation</option>
+                        <option value="other" {% if exercise.category == "other" %}selected{% endif %}>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="difficulty">Difficulty</label>
+                    <select id="difficulty" name="difficulty" required>
+                        <option value="beginner" {% if exercise.difficulty == "beginner" %}selected{% endif %}>Beginner</option>
+                        <option value="intermediate" {% if exercise.difficulty == "intermediate" %}selected{% endif %}>Intermediate</option>
+                        <option value="advanced" {% if exercise.difficulty == "advanced" %}selected{% endif %}>Advanced</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="duration_minutes">Duration (minutes)</label>
+                    <input
+                        type="number"
+                        id="duration_minutes"
+                        name="duration_minutes"
+                        min="1"
+                        value="{{ exercise.duration_minutes|default_if_none:'' }}"
+                        placeholder="e.g. 15"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Instructions / Description</label>
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="5"
+                        required
+                    >{{ exercise.description }}</textarea>
+                </div>
+
+                <button type="submit" class="primary-button">
+                    Save Changes
+                </button>
+
+                <a href="{% url 'exercise_detail' exercise.id %}" class="cancel-link">
+                    Cancel
+                </a>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

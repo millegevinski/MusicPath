@@ -1,0 +1,76 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MusicPath | Exercise Details</title>
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}?v=4">
+</head>
+
+<body>
+    <header>
+        <h1>MusicPath</h1>
+
+        <nav>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'my_songs' %}">My Songs</a>
+            <a href="{% url 'exercises' %}">Exercises</a>
+            <a href="{% url 'practice_sessions' %}">Practice</a>
+
+            <form method="POST" action="{% url 'logout' %}" class="nav-logout-form">
+                {% csrf_token %}
+                <button type="submit" class="nav-logout">Logout</button>
+            </form>
+        </nav>
+    </header>
+
+    <main>
+        <section class="detail-container">
+            <span class="detail-label">EXERCISE DETAILS</span>
+
+            <h2>{{ exercise.title }}</h2>
+
+            <div class="detail-info">
+                <div>
+                    <span class="detail-label">INSTRUMENT</span>
+                    <p>{{ exercise.get_instrument_display }}</p>
+                </div>
+
+                <div>
+                    <span class="detail-label">CATEGORY</span>
+                    <p>{{ exercise.get_category_display }}</p>
+                </div>
+
+                <div>
+                    <span class="detail-label">DIFFICULTY</span>
+                    <p>{{ exercise.get_difficulty_display }}</p>
+                </div>
+
+                {% if exercise.duration_minutes %}
+                    <div>
+                        <span class="detail-label">DURATION</span>
+                        <p>{{ exercise.duration_minutes }} minutes</p>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="detail-notes">
+                <span class="detail-label">INSTRUCTIONS</span>
+                <p>{{ exercise.description|linebreaksbr }}</p>
+            </div>
+
+            <div class="detail-actions">
+                <a href="{% url 'edit_exercise' exercise.id %}" class="primary-button">
+                    Edit Exercise
+                </a>
+
+                <a href="{% url 'exercises' %}" class="secondary-button">
+                    Back to Exercises
+                </a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

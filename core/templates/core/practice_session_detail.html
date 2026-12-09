@@ -1,0 +1,100 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MusicPath | Practice Details</title>
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}?v=5">
+</head>
+<body>
+    <header>
+        <h1>MusicPath</h1>
+        <nav>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'my_songs' %}">My Songs</a>
+            <a href="{% url 'exercises' %}">Exercises</a>
+            <a href="{% url 'practice_sessions' %}">Practice</a>
+            <form method="POST" action="{% url 'logout' %}" class="nav-logout-form">
+                {% csrf_token %}
+                <button type="submit" class="nav-logout">Logout</button>
+            </form>
+        </nav>
+    </header>
+
+    <main>
+        <a href="{% url 'practice_sessions' %}" class="back-link">
+            ← Back to Practice
+        </a>
+
+        <div class="detail-heading">
+            <div>
+                <span class="detail-label">PRACTICE JOURNAL</span>
+                <h2>{{ session.get_instrument_display }}</h2>
+                <p>{{ session.date|date:"F d, Y" }}</p>
+            </div>
+        </div>
+
+        <section>
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <span>Instrument</span>
+                    <strong>{{ session.get_instrument_display }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Duration</span>
+                    <strong>{{ session.duration_minutes }} minutes</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Date</span>
+                    <strong>{{ session.date|date:"M d, Y" }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Song</span>
+                    <strong>
+                        {% if session.song %}
+                            {{ session.song.title }} — {{ session.song.artist }}
+                        {% else %}
+                            No specific song
+                        {% endif %}
+                    </strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Exercise</span>
+                    <strong>
+                        {% if session.exercise %}
+                            {{ session.exercise.title }}
+                        {% else %}
+                            No specific exercise
+                        {% endif %}
+                    </strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="notes-section">
+            <h3>Practice Notes</h3>
+            {% if session.notes %}
+                <p>{{ session.notes|linebreaksbr }}</p>
+            {% else %}
+                <p>No notes were added to this session.</p>
+            {% endif %}
+        </section>
+
+        <div class="detail-actions">
+            <a href="{% url 'edit_practice_session' session.id %}" class="primary-button">
+                Edit Session
+            </a>
+
+            <a href="{% url 'delete_practice_session' session.id %}" class="delete-link">
+                Delete Session
+            </a>
+        </div>
+    </main>
+</body>
+</html>

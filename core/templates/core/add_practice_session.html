@@ -1,0 +1,126 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MusicPath | Log Practice</title>
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}?v=3">
+</head>
+
+<body>
+    <header>
+        <h1>MusicPath</h1>
+
+        <nav>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'my_songs' %}">My Songs</a>
+            <a href="{% url 'exercises' %}">Exercises</a>
+            <a href="{% url 'practice_sessions' %}">Practice</a>
+
+            <form method="POST" action="{% url 'logout' %}" class="nav-logout-form">
+                {% csrf_token %}
+                <button type="submit" class="nav-logout">Logout</button>
+            </form>
+        </nav>
+    </header>
+
+    <main>
+        <div class="page-heading">
+            <div>
+                <span class="detail-label">YOUR PRACTICE JOURNAL</span>
+                <h2>Log a Practice Session</h2>
+                <p>Every practice session brings you one step forward.</p>
+            </div>
+        </div>
+
+        <section class="form-section">
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="instrument">Instrument</label>
+                    <select name="instrument" id="instrument" required>
+                        <option value="guitar">Guitar</option>
+                        <option value="bass">Bass</option>
+                        <option value="drums">Drums</option>
+                        <option value="piano">Piano / Keyboard</option>
+                        <option value="vocals">Vocals</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Practice Date</label>
+                    <input
+                        type="date"
+                        name="date"
+                        id="date"
+                        value="{{ today|date:'Y-m-d' }}"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="duration_minutes">Duration (minutes)</label>
+                    <input
+                        type="number"
+                        name="duration_minutes"
+                        id="duration_minutes"
+                        min="1"
+                        placeholder="e.g. 45"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="song">Song (optional)</label>
+                    <select name="song" id="song">
+                        <option value="">No specific song</option>
+
+                        {% for song in songs %}
+                            <option value="{{ song.id }}">
+                                {{ song.title }} — {{ song.artist }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="exercise">Exercise (optional)</label>
+                    <select name="exercise" id="exercise">
+                        <option value="">No specific exercise</option>
+
+                        {% for exercise in exercises %}
+                            <option value="{{ exercise.id }}">
+                                {{ exercise.title }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Practice Notes (optional)</label>
+                    <textarea
+                        name="notes"
+                        id="notes"
+                        rows="5"
+                        placeholder="What did you practice? What went well? What needs improvement?"
+                    ></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-button">
+                        Save Practice Session
+                    </button>
+
+                    <a href="{% url 'practice_sessions' %}" class="secondary-button">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

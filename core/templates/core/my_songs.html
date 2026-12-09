@@ -1,0 +1,73 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MusicPath | My Songs</title>
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}?v=3">
+</head>
+
+<body>
+    <header>
+        <h1>MusicPath</h1>
+
+        <nav>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'my_songs' %}">My Songs</a>
+            <a href="{% url 'exercises' %}">Exercises</a>
+            <a href="{% url 'practice_sessions' %}">Practice</a>
+
+            <form method="POST" action="{% url 'logout' %}" class="nav-logout-form">
+                {% csrf_token %}
+                <button type="submit" class="nav-logout">Logout</button>
+            </form>
+        </nav>
+    </header>
+
+    <main>
+        <div class="page-heading">
+            <div>
+                <h2>My Songs</h2>
+                <p>Your personal music collection.</p>
+            </div>
+
+            <a href="{% url 'add_song' %}" class="add-button">
+                + Add Song
+            </a>
+        </div>
+
+        <section class="recent-section">
+            {% if songs %}
+                <ul class="song-list">
+                    {% for song in songs %}
+                        <li>
+                            <div>
+                                <a href="{% url 'song_detail' song.id %}" class="song-title">
+                                    {{ song.title }}
+                                </a>
+
+                                <span>{{ song.artist }}</span>
+                            </div>
+
+                            <span class="song-status">
+                                {{ song.get_status_display }}
+                            </span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <div class="empty-state">
+                    <h3>Your collection starts here.</h3>
+                    <p>You haven't added any songs yet.</p>
+
+                    <a href="{% url 'add_song' %}" class="add-button">
+                        Add your first song
+                    </a>
+                </div>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>

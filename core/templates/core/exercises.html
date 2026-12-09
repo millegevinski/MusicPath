@@ -1,0 +1,76 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MusicPath | Exercises</title>
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}?v=5">
+</head>
+
+<body>
+    <header>
+        <h1>MusicPath</h1>
+
+        <nav>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'my_songs' %}">My Songs</a>
+            <a href="{% url 'exercises' %}">Exercises</a>
+            <a href="{% url 'practice_sessions' %}">Practice</a>
+
+            <form method="POST" action="{% url 'logout' %}" class="nav-logout-form">
+                {% csrf_token %}
+                <button type="submit" class="nav-logout">Logout</button>
+            </form>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div>
+                <span class="detail-label">YOUR PRACTICE LIBRARY</span>
+                <h2>Exercises</h2>
+                <p>Build your skills, one exercise at a time.</p>
+            </div>
+
+            <a href="{% url 'add_exercise' %}" class="primary-button">
+                + Add Exercise
+            </a>
+        </section>
+
+        <section class="song-list">
+            {% for exercise in exercises %}
+                <a href="{% url 'exercise_detail' exercise.id %}" class="song-card">
+                    <div>
+                        <h3>{{ exercise.title }}</h3>
+                        <p>
+                            {{ exercise.get_instrument_display }}
+                            ·
+                            {{ exercise.get_category_display }}
+                        </p>
+                    </div>
+
+                    <div>
+                        <span>{{ exercise.get_difficulty_display }}</span>
+
+                        {% if exercise.duration_minutes %}
+                            <span>{{ exercise.duration_minutes }} min</span>
+                        {% endif %}
+                    </div>
+                </a>
+
+            {% empty %}
+                <div class="empty-state">
+                    <h3>No exercises yet</h3>
+                    <p>Your practice library is waiting for its first exercise.</p>
+
+                    <a href="{% url 'add_exercise' %}" class="primary-button">
+                        Add Your First Exercise
+                    </a>
+                </div>
+            {% endfor %}
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,111 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MusicPath | {{ song.title }}</title>
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}?v=3">
+</head>
+
+<body>
+    <header>
+        <h1>MusicPath</h1>
+
+        <nav>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'my_songs' %}">My Songs</a>
+            <a href="{% url 'exercises' %}">Exercises</a>
+            <a href="{% url 'practice_sessions' %}">Practice</a>
+
+            {% if user.is_authenticated %}
+                <form method="POST" action="{% url 'logout' %}" class="nav-logout-form">
+                    {% csrf_token %}
+                    <button type="submit" class="nav-logout">Logout</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Sign In</a>
+                <a href="{% url 'signup' %}">Create Account</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main>
+        <a href="{% url 'my_songs' %}" class="back-link">
+            ← Back to My Songs
+        </a>
+
+        <div class="detail-heading">
+            <div>
+                <span class="detail-label">SONG DETAILS</span>
+                <h2>{{ song.title }}</h2>
+                <p>{{ song.artist }}</p>
+            </div>
+
+            <div class="detail-actions">
+                <a href="{% url 'edit_song' song.id %}" class="add-button">
+                    Edit Song
+                </a>
+
+                <a href="{% url 'delete_song' song.id %}" class="delete-link">
+                    Delete Song
+                </a>
+            </div>
+        </div>
+
+        <section class="song-details">
+            <div class="detail-grid">
+
+                <div class="detail-item">
+                    <span>Instrument</span>
+                    <strong>{{ song.get_instrument_display }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Key</span>
+                    <strong>{{ song.key|default:"Not specified" }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Time Signature</span>
+                    <strong>{{ song.time_signature|default:"Not specified" }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>BPM</span>
+                    <strong>{{ song.bpm|default:"Not specified" }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Tuning</span>
+                    <strong>{{ song.tuning|default:"Not specified" }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Difficulty</span>
+                    <strong>{{ song.get_difficulty_display }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Status</span>
+                    <strong class="song-status">
+                        {{ song.get_status_display }}
+                    </strong>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="notes-section">
+            <h3>Study Notes</h3>
+
+            {% if song.notes %}
+                <p>{{ song.notes|linebreaksbr }}</p>
+            {% else %}
+                <p>No study notes added yet.</p>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>
