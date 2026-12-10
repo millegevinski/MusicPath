@@ -9,6 +9,8 @@ The idea behind the project is to provide a personal space where users can manag
 
 Unlike a social network or a simple to-do list, MusicPath focuses on the organization of individual music learning. Users can track different instruments, song difficulty levels, musical details, exercise categories, and practice duration.
 
+The application also includes a personal dashboard with practice statistics and a Practice Streak feature. The streak tracks consecutive days of practice, encouraging users to maintain consistency, build a regular practice habit, and stay motivated throughout their musical learning journey.
+
 The application was built using Django and SQLite, with HTML, CSS, and JavaScript on the frontend.
 
 Its complexity comes from the interaction between multiple related data models, user-specific data management, authentication, and CRUD functionality. Each user manages their own songs, exercises, and practice sessions. Practice sessions can also be associated with a song or an exercise, allowing users to connect their practice history to their learning activities.
@@ -17,6 +19,7 @@ Its complexity comes from the interaction between multiple related data models, 
 
 - User registration, login, and logout.
 - Personal dashboard with music practice statistics.
+- Practice Streak to encourage consistency and motivate users to practice regularly.
 - Song management: add, view, edit, and delete songs.
 - Instrument, difficulty, status, key, time signature, BPM, and tuning information.
 - Exercise management: add, view, and edit exercises.

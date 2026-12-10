@@ -1,4 +1,4 @@
- 
+
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
 :root {
@@ -26,8 +26,8 @@ html {
 body {
     background:
         linear-gradient(
-            rgba(12, 12, 11, 0.50),
-            rgba(12, 12, 11, 0.60)
+            rgba(12, 12, 11, 0.30),
+            rgba(12, 12, 11, 0.40)
         ),
         url("https://tunestreets.com/wp-content/uploads/2025/11/Instruments-Gear-1-1536x864.jpg")
         center center / cover fixed no-repeat;
@@ -36,7 +36,6 @@ body {
     min-height: 100vh;
     line-height: 1.6;
 }
-
 
 /* HEADER AND NAVIGATION */
 
@@ -863,27 +862,10 @@ form button {
         width: 100%;
     }
 }
-.detail-actions .secondary-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 0 22px;
-    background: transparent;
-    color: var(--muted);
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    font-size: 12px;
-    font-weight: 700;
-    text-decoration: none;
-    transition: all 0.2s ease;
-}
 
-.detail-actions .secondary-button:hover {
-    color: var(--text);
-    border-color: var(--muted);
-    background: var(--surface-light);
-}
+/* DETAIL PAGE BUTTONS */
+
+.detail-actions .secondary-button,
 .detail-actions a.secondary-button {
     display: inline-flex;
     align-items: center;
@@ -901,13 +883,15 @@ form button {
     transition: all 0.2s ease;
 }
 
-.detail-actions a.secondary-button:hover {
-    color: var(--text);
-    border-color: var(--muted);
-    background: var(--surface-light);
+.detail-actions .secondary-button:hover,
+.detail-actions a.secondary-button:hover,
+.detail-actions a.secondary-button:focus,
+.detail-actions a.secondary-button:active {
+    background: var(--accent);
+    color: var(--background);
+    border-color: var(--accent);
     text-decoration: none;
 }
-/* Exercise detail buttons - gold interaction */
 
 .detail-actions a.primary-button:hover,
 .detail-actions a.primary-button:focus,
@@ -918,31 +902,102 @@ form button {
     text-decoration: none;
 }
 
-.detail-actions a.secondary-button:hover,
-.detail-actions a.secondary-button:focus,
-.detail-actions a.secondary-button:active {
-    background: var(--accent);
-    color: var(--background);
-    border-color: var(--accent);
-    text-decoration: none;
-}
+/* MOBILE BACKGROUND */
+
 @media (max-width: 768px) {
     body {
-        background-color: var(--background);
+        position: relative;
+        isolation: isolate;
+        background: var(--background);
+    }
 
-        background-image:
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+
+        background:
             linear-gradient(
                 to bottom,
-                rgba(12, 12, 11, 0.35) 0%,
-                rgba(17, 17, 16, 0.55) 35%,
-                rgba(17, 17, 16, 0.90) 75%,
-                #111110 100%
+                rgba(12, 12, 11, 0.30),
+                rgba(12, 12, 11, 0.40)
             ),
             url("https://tunestreets.com/wp-content/uploads/2025/11/Instruments-Gear-1-1536x864.jpg");
 
-        background-position: center top;
-        background-size: 100% auto;
+        background-position: center 45%;
+        background-size: cover;
         background-repeat: no-repeat;
-        background-attachment: scroll;
     }
+}
+/* PRACTICE DATE — MOBILE SAFARI */
+
+@media (max-width: 600px) {
+    .form-section {
+        width: 100%;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .form-section form {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        min-width: 0;
+        align-items: stretch;
+    }
+
+    .form-section .form-group {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .form-section input,
+    .form-section select,
+    .form-section textarea {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .form-section input[type="date"] {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        flex: 0 1 100%;
+        box-sizing: border-box;
+        -webkit-appearance: none;
+        appearance: none;
+        font-size: 16px;
+    }
+}
+
+.delete-confirmation-form .cancel-delete-button:hover {
+    background: var(--accent);
+    color: var(--background);
+    border-color: var(--accent);
+}
+
+/* DELETE PRACTICE — SIMPLE CANCEL LINK */
+
+.delete-confirmation-form .cancel-delete-text {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 0;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.delete-confirmation-form .cancel-delete-text:hover {
+    color: var(--accent);
 }

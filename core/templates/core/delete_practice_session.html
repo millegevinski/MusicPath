@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MusicPath | Delete Practice</title>
-    <link rel="stylesheet" href="{% static 'core/css/style.css' %}?v=5">
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}?v=6">
 </head>
 <body>
     <header>
@@ -42,13 +42,14 @@
 
             <p>This action cannot be undone.</p>
 
-            <form method="POST">
+            <form method="POST" class="delete-confirmation-form">
                 {% csrf_token %}
+
                 <button type="submit" class="delete-button">
                     Yes, Delete Session
                 </button>
 
-                <a href="{% url 'practice_session_detail' session.id %}" class="secondary-button">
+                <a href="{% url 'practice_session_detail' session.id %}" class="cancel-delete-text">
                     Cancel
                 </a>
             </form>
